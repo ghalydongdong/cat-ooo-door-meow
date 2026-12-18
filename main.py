@@ -1,10 +1,18 @@
-#!/usr/bin/env python3
-"""u-geanvitor1-cat-s-out-of-office-aa7fccc5 entry: specific first beat, intent-reversal second beat, compressed."""
-from pathlib import Path
-PARTS=('My human is away until Monday; ', 'urgent matters may be meowed through the closed door at 3:12 AM.')
-def emit():
-    out=Path("/output/entry.txt")
-    out.parent.mkdir(parents=True,exist_ok=True)
-    out.write_text("".join(PARTS),encoding="utf-8")
-if __name__=="__main__":
-    emit()
+"""Writes the cat out-of-office entry to the output file."""
+
+import os
+
+PARTS = (
+    "My human is away until Monday; urgent matters may be meowed ",
+    "through the closed door at 3:12 AM.",
+)
+
+
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write("".join(PARTS))
+
+
+if __name__ == "__main__":
+    main()
